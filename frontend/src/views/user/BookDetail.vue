@@ -5,7 +5,7 @@
     </button>
 
     <div v-if="isLoading" class="text-center py-5 bg-white border border-light-subtle rounded-4 shadow-sm">
-      <div class="spinner-border" style="color: #0d9488;" role="status">
+      <div class="spinner-border" style="color: #ea580c;" role="status">
         <span class="visually-hidden">Loading...</span>
       </div>
       <p class="mt-3 text-muted small fw-semibold">Đang tải thông tin sách...</p>
@@ -63,7 +63,7 @@
               <span v-else class="d-flex align-items-center gap-2">
                 <i class="bi bi-cart-plus-fill"></i> Mượn Sách Ngay
                 <span v-if="cartStore.getQuantityInCart && cartStore.getQuantityInCart(book._id) > 0"
-                  class="badge bg-danger rounded-pill px-2 py-1 align-middle ms-1">
+                  class="badge bg-white text-danger rounded-pill px-2 py-1 align-middle ms-1 fw-bold">
                   {{ cartStore.getQuantityInCart(book._id) }}
                 </span>
               </span>
@@ -72,7 +72,7 @@
 
           <!-- System Alert warning -->
           <div class="alert-custom d-flex gap-3 mt-4">
-            <i class="bi bi-info-circle-fill shrink-0 mt-0.5" style="color: #0d9488; font-size: 1.1rem;"></i>
+            <i class="bi bi-info-circle-fill shrink-0 mt-0.5" style="color: #ea580c; font-size: 1.1rem;"></i>
             <span>Độc giả vui lòng mang theo thẻ thư viện/CCCD đến thư viện để làm thủ tục nhận sách</span>
           </div>
         </div>
@@ -144,7 +144,7 @@ const formatCurrency = (val) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
 };
 
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23aaaaaa%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
+const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23a8a29e%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
 const getImageUrl = (path) => {
     if (!path) return defaultImage;
     if (path.startsWith('http') || path.startsWith('data:')) return path;
@@ -165,17 +165,17 @@ onMounted(() => {
 <style scoped>
 .btn-back {
   background-color: #fff;
-  border: 1px solid #dee2e6;
-  color: #495057;
+  border: 1px solid #e7e5e4;
+  color: #44403c;
   transition: all 0.2s ease;
 }
 .btn-back:hover {
-  background-color: #f8f9fa;
+  background-color: #fafaf9;
   transform: translateX(-3px);
 }
 .book-img-container {
   background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  border: 1px solid rgba(231, 229, 228, 0.8);
   backdrop-filter: blur(10px);
   border-radius: 24px;
   padding: 1.5rem;
@@ -186,9 +186,9 @@ onMounted(() => {
   transform: translateY(-5px);
 }
 .book-badge {
-  background-color: rgba(13, 148, 136, 0.1);
-  color: #0d9488;
-  border: 1px solid rgba(13, 148, 136, 0.2);
+  background-color: rgba(234, 88, 12, 0.1);
+  color: #ea580c;
+  border: 1px solid rgba(234, 88, 12, 0.25);
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 50px;
@@ -196,7 +196,7 @@ onMounted(() => {
 .book-title {
   font-size: 2.25rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #1c1917;
   letter-spacing: -0.025em;
   line-height: 1.25;
 }
@@ -204,37 +204,38 @@ onMounted(() => {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #94a3b8;
+  color: #78716c;
   font-weight: 700;
 }
 .meta-value-price {
   font-size: 1.5rem;
   font-weight: 900;
-  color: #0d9488;
+  color: #ea580c;
 }
 .btn-borrow {
-  background-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
   color: #ffffff;
   border: none;
   font-weight: 700;
   padding: 0.85rem 2rem;
   border-radius: 16px;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.2);
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
 }
 .btn-borrow:hover:not(:disabled) {
-  background-color: #0f766e;
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
 }
 .btn-borrow:disabled {
   opacity: 0.65;
   cursor: not-allowed;
 }
 .alert-custom {
-  background-color: rgba(13, 148, 136, 0.05);
-  border: 1px solid rgba(13, 148, 136, 0.1);
-  color: #0f766e;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
   border-radius: 16px;
   padding: 1rem 1.25rem;
   font-size: 0.85rem;

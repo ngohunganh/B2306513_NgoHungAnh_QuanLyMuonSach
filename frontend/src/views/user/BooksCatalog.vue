@@ -145,7 +145,7 @@
                   <span v-else class="d-flex align-items-center justify-content-center gap-1.5">
                     <i class="bi bi-cart-plus me-2 fs-6"></i> Mượn Sách
                     <span v-if="cartStore.getQuantityInCart && cartStore.getQuantityInCart(book._id) > 0"
-                      class="badge bg-danger rounded-pill ms-1 text-white border border-white" style="font-size: 9px; padding: 3px 6px;">
+                      class="badge bg-white rounded-pill ms-1 text-danger border border-white fw-bold" style="font-size: 9px; padding: 3px 6px;">
                       {{ cartStore.getQuantityInCart(book._id) }}
                     </span>
                   </span>
@@ -288,7 +288,7 @@ const handleAddToCart = (book) => {
 
 const formatCurrency = (val) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val);
 
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23aaaaaa%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
+const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23a8a29e%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
 
 const getImageUrl = (path) => {
     if (!path) return defaultImage;
@@ -301,6 +301,7 @@ const handleImageError = (e) => {
     e.target.src = defaultImage;
     e.target.onerror = null;
 };
+
 watch(() => route.query.search, (newSearch) => {
     searchQuery.value = newSearch || '';
     currentPage.value = 1;
@@ -321,43 +322,43 @@ onUnmounted(() => {
 
 <style scoped>
 .hover-text-teal:hover {
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 .text-teal {
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 .border-teal {
-  border-color: #0d9488 !important;
+  border-color: #ea580c !important;
 }
 .bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
+  background-color: rgba(234, 88, 12, 0.1) !important;
 }
 .bg-light-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.05) !important;
+  background-color: rgba(234, 88, 12, 0.05) !important;
 }
 .bg-teal-gradient {
-  background-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
 }
 .btn-teal-gradient {
-  background-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
   border: none;
   color: white;
 }
 .btn-teal-gradient:hover {
-  background-color: #0f766e;
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
   color: white;
 }
 .btn-outline-teal {
-  border: 1px solid #0d9488;
-  color: #0d9488;
+  border: 1px solid #ea580c;
+  color: #ea580c;
   background-color: transparent;
 }
 .btn-outline-teal:hover {
-  background-color: #0d9488;
+  background-color: #ea580c;
   color: white;
 }
 .hero-gradient {
-  background-color: #0f172a;
+  background-color: #1c1917;
 }
 .text-gradient {
   color: #ffffff;
@@ -392,8 +393,8 @@ onUnmounted(() => {
   text-overflow: ellipsis;
 }
 .dropdown-item:hover {
-  background-color: rgba(13, 148, 136, 0.08) !important;
-  color: #0d9488 !important;
+  background-color: rgba(234, 88, 12, 0.08) !important;
+  color: #ea580c !important;
 }
 .custom-dropdown-menu::-webkit-scrollbar {
   width: 6px;
@@ -402,11 +403,11 @@ onUnmounted(() => {
   background: transparent;
 }
 .custom-dropdown-menu::-webkit-scrollbar-thumb {
-  background: rgba(13, 148, 136, 0.15);
+  background: rgba(234, 88, 12, 0.2);
   border-radius: 10px;
 }
 .custom-dropdown-menu::-webkit-scrollbar-thumb:hover {
-  background: rgba(13, 148, 136, 0.3);
+  background: rgba(234, 88, 12, 0.35);
 }
 .grow {
   flex-grow: 1;
