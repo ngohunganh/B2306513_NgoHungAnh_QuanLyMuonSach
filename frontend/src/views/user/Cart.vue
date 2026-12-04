@@ -186,11 +186,11 @@ const fetchSettings = async () => {
 const clearCart = async () => {
     const confirmed = await notify.confirm({
         title: 'Xóa giỏ hàng?',
-        text: 'Bạn có xóa toàn bộ sách ra khỏi tủ không? ',
+        text: 'Bạn có xóa toàn bộ sách ra khỏi tủ không?',
         icon: null,
         confirmText: 'Xóa',
         cancelText: 'Hủy',
-        confirmButtonColor: '#ef4444'
+        confirmButtonColor: '#dc2626'
     });
     if (confirmed) {
         cartStore.clearCart();
@@ -209,27 +209,20 @@ const submitBorrowRequest = async () => {
             }
         });
 
-        console.log('[BORROW] Gửi yêu cầu mượn với payload:', { dsMaSach });
-        console.log('[BORROW] Số lượng sách:', dsMaSach.length);
-
-        const res = await api.post('/borrows', { dsMaSach });
-        console.log('[BORROW] Thành công:', res.data);
-
+        await api.post('/borrows', { dsMaSach });
         cartStore.clearCart();
 
-        // Add to in-app notification center
         notifStore.addNotification({
             title: 'Gửi yêu cầu mượn thành công',
             message: `Bạn vừa gửi yêu cầu mượn sách: ${bookTitles}`,
             type: 'borrow',
-            icon: 'bi-journal-arrow-up text-teal'
+            icon: 'bi-journal-arrow-up'
         });
 
         await notify.borrowSuccess(bookTitles, '14 ngày kể từ khi nhận sách');
         router.push('/history');
     } catch (error) {
         console.error('[BORROW] Lỗi gửi yêu cầu mượn:', error);
-        console.error('[BORROW] Response data:', error.response?.data);
         const msg = error.response?.data?.message || 'Không thể gửi yêu cầu mượn, vui lòng thử lại sau.';
         notify.toastError(msg);
     } finally {
@@ -237,7 +230,7 @@ const submitBorrowRequest = async () => {
     }
 };
 
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23aaaaaa%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
+const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23a8a29e%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
 const getImageUrl = (path) => {
     if (!path) return defaultImage;
     if (path.startsWith('http') || path.startsWith('data:')) return path;
@@ -255,20 +248,20 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.text-teal { color: #0d9488 !important; }
-.hover-text-teal:hover { color: #0d9488 !important; }
+.text-teal { color: #ea580c !important; }
+.hover-text-teal:hover { color: #ea580c !important; }
 
-.bg-teal-soft { background-color: rgba(13, 148, 136, 0.1) !important; }
-.bg-teal-soft-subtle { background-color: rgba(13, 148, 136, 0.05) !important; }
-.border-teal-subtle { border-color: rgba(13, 148, 136, 0.2) !important; }
+.bg-teal-soft { background-color: rgba(234, 88, 12, 0.1) !important; }
+.bg-teal-soft-subtle { background-color: #fff7ed !important; }
+.border-teal-subtle { border-color: #fed7aa !important; }
 
 .btn-teal-gradient {
-  background-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
   color: white;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 .btn-teal-gradient:hover {
-  background-color: #0f766e;
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
   color: white;
 }
 .btn-teal-gradient:disabled {
@@ -279,7 +272,7 @@ onMounted(() => {
 .icon-badge {
   width: 30px;
   height: 30px;
-  background: rgba(13, 148, 136, 0.1);
+  background: rgba(234, 88, 12, 0.1);
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
@@ -315,12 +308,12 @@ onMounted(() => {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #0d9488;
+  color: #ea580c;
   line-height: 1;
   transition: background-color 0.2s;
 }
 .qty-btn:hover {
-  background-color: rgba(13, 148, 136, 0.12) !important;
+  background-color: rgba(234, 88, 12, 0.12) !important;
 }
 .qty-btn-disabled {
   cursor: not-allowed;
@@ -333,11 +326,11 @@ onMounted(() => {
 .remove-btn {
   width: 34px;
   height: 34px;
-  background-color: rgba(220, 53, 69, 0.07);
+  background-color: rgba(220, 38, 38, 0.08);
   transition: background-color 0.2s ease;
 }
 .remove-btn:hover {
-  background-color: #dc3545;
+  background-color: #dc2626;
 }
 .remove-btn:hover i {
   color: white !important;

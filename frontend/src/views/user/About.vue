@@ -2,30 +2,31 @@
   <div class="about-page position-relative overflow-hidden">
     <!-- Decorative background elements -->
     <div class="position-absolute rounded-circle floating-element-1" style="width: 200px; height: 200px; background: rgba(var(--accent-rgb), 0.08); filter: blur(60px); right: 10%; top: 20%; pointer-events: none;"></div>
-    <div class="position-absolute rounded-circle floating-element-2" style="width: 300px; height: 300px; background: rgba(40, 167, 69, 0.06); filter: blur(80px); left: 5%; bottom: 15%; pointer-events: none;"></div>
+    <div class="position-absolute rounded-circle floating-element-2" style="width: 300px; height: 300px; background: rgba(220, 38, 38, 0.06); filter: blur(80px); left: 5%; bottom: 15%; pointer-events: none;"></div>
 
     <div class="container py-4 position-relative z-1">
       <!-- Top Section: Large Text -->
       <div class="text-center mb-5">
         <h1 class="display-5 fw-black text-dark mb-3 tracking-tight">
-          Về <span class="text-gradient">Thư Viện Online</span>
+          Về <span class="text-gradient">cái thư viện nè</span>
         </h1>
         <div class="heading-line mx-auto mt-3"></div>
       </div>
+
       <!-- Section 1: Mission & Vision -->
       <div class="row g-4 mb-5 pb-4">
         <!-- Mission Card -->
         <div class="col-md-6">
           <div class="mission-vision-card h-100 p-5 rounded-5 shadow-sm border border-light position-relative overflow-hidden bg-white hover-lift">
-            <div class="card-glow-effect bg-success-glow"></div>
+            <div class="card-glow-effect bg-crimson-glow"></div>
             <div class="d-flex align-items-center mb-4 position-relative z-1">
-              <div class="icon-circle bg-success bg-opacity-10 text-success me-3 shadow-sm rounded-4">
+              <div class="icon-circle icon-crimson me-3 shadow-sm rounded-4">
                 <i class="bi bi-compass-fill fs-3"></i>
               </div>
               <h3 class="fw-bold mb-0 text-dark">Sứ Mệnh Của Chúng Tôi</h3>
             </div>
             <p class="text-muted fs-5 lh-lg mb-0 position-relative z-1" style="text-align: justify;">
-              Thư Viện Online được thành lập với mục tiêu mang tri thức đến gần hơn với mọi người. Chúng tôi tin rằng mỗi cuốn sách là một cánh cửa mở ra thế giới mới, và việc tiếp cận những cánh cửa này cần phải dễ dàng, thuận tiện cho tất cả độc giả.
+              <b>cái thư viện nè</b> được thành lập với mục tiêu mang tri thức đến gần hơn với mọi người. Chúng tôi tin rằng mỗi cuốn sách là một cánh cửa mở ra thế giới mới, và việc tiếp cận những cánh cửa này cần phải dễ dàng, thuận tiện cho tất cả độc giả.
             </p>
           </div>
         </div>
@@ -57,7 +58,7 @@
           <!-- Value 1 -->
           <div class="col-lg-4">
             <div class="value-card h-100 p-4 rounded-4 bg-white border border-light shadow-sm text-center hover-lift">
-              <div class="icon-circle-lg bg-success bg-opacity-10 text-success mx-auto mb-4 rounded-circle shadow-sm">
+              <div class="icon-circle-lg icon-crimson mx-auto mb-4 rounded-circle shadow-sm">
                 <i class="bi bi-journal-bookmark-fill fs-2"></i>
               </div>
               <h4 class="fw-bold text-dark mb-3">Đa Dạng & Chất Lượng</h4>
@@ -105,25 +106,44 @@
 </template>
 
 <style scoped>
+.about-page {
+  --accent: #ea580c;
+  --accent-rgb: 234, 88, 12;
+  --accent-dark: #c2410c;
+}
+
 .text-primary { color: var(--accent) !important; }
 .bg-primary { background-color: var(--accent) !important; }
-.btn-primary { background-color: var(--accent) !important; border-color: var(--accent) !important; }
+.btn-primary {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%) !important;
+}
+
 .icon-accent {
   background-color: rgba(var(--accent-rgb), 0.1) !important;
   color: var(--accent) !important;
 }
+.icon-crimson {
+  background-color: rgba(220, 38, 38, 0.1) !important;
+  color: #dc2626 !important;
+}
 .bg-accent-glow {
   background-color: rgba(var(--accent-rgb), 0.1) !important;
 }
-.bg-success-glow {
-  background-color: rgba(40, 167, 69, 0.1) !important;
+.bg-crimson-glow {
+  background-color: rgba(220, 38, 38, 0.1) !important;
 }
-.btn-primary:hover { background-color: var(--accent-dark) !important; border-color: var(--accent-dark) !important; }
 
 .max-w-700 { max-width: 700px; margin-left: auto; margin-right: auto; }
 
 .text-gradient {
-  color: var(--accent);
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .icon-circle {
@@ -152,11 +172,11 @@
 .hover-lift:hover {
   transform: translateY(-8px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
-  border-color: rgba(var(--accent-rgb), 0.15) !important;
+  border-color: rgba(var(--accent-rgb), 0.2) !important;
 }
 
 .mission-vision-card {
-  border: 1px solid #f1f5f9;
+  border: 1px solid #f5f5f4;
 }
 
 .card-glow-effect {
@@ -172,7 +192,7 @@
 }
 
 .value-card {
-  border: 1px solid #f1f5f9;
+  border: 1px solid #f5f5f4;
 }
 
 .value-card:hover .icon-circle-lg {
@@ -182,7 +202,7 @@
 .heading-line {
   width: 60px;
   height: 4px;
-  background: var(--accent);
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
   border-radius: 2px;
   margin-top: 15px;
 }
@@ -218,7 +238,7 @@
 
 @media (min-width: 768px) {
   .border-start-md {
-    border-left: 1px solid #e2e8f0 !important;
+    border-left: 1px solid #e7e5e4 !important;
   }
 }
 </style>

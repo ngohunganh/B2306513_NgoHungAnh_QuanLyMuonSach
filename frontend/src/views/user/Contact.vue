@@ -4,7 +4,7 @@
       <!-- Top Section: Large Text -->
       <div class="text-center mb-4">
         <h1 class="display-5 fw-black text-dark mb-0 tracking-tight">
-          Kết Nối Với <span class="text-gradient">Thư viện Online</span>
+          Kết Nối Với <span class="text-gradient">cái thư viện nè</span>
         </h1>
       </div>
 
@@ -12,7 +12,7 @@
       <div class="row mb-4 justify-content-center">
         <div class="col-lg-8 col-xl-7">
           <div class="form-glass-card p-3 p-md-4 rounded-5 shadow-sm bg-white border border-light position-relative overflow-hidden">
-            <div class="card-glow-effect bg-success-glow"></div>
+            <div class="card-glow-effect bg-warm-glow"></div>
             
             <h3 class="fw-bold mb-4 text-dark text-center position-relative z-1">Gửi Lời Nhắn</h3>
             
@@ -65,7 +65,7 @@
             </div>
             <div>
               <h6 class="fw-bold mb-1 text-dark">Địa Chỉ</h6>
-              <span class="text-muted small">123 Đường 3/2, Phường Tân An, TP. Cần Thơ</span>
+              <span class="text-muted small">Đường 3/2, Phường Ninh Kiều, TP. Cần Thơ</span>
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@
             </div>
             <div>
               <h6 class="fw-bold mb-1 text-dark">Email</h6>
-              <span class="text-muted small">thuvien@online.vn</span>
+              <span class="text-muted small">caithuvienne@online.vn</span>
             </div>
           </div>
         </div>
@@ -108,7 +108,7 @@ const submitForm = () => {
         icon: 'success',
         title: 'Đã gửi thành công!',
         text: 'Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể.',
-        confirmButtonColor: '#0284c7',
+        confirmButtonColor: '#ea580c',
         background: '#fff',
         backdrop: `rgba(0,0,0,0.4)`
     });
@@ -116,17 +116,31 @@ const submitForm = () => {
 </script>
 
 <style scoped>
+.contact-page {
+  --accent: #ea580c;
+  --accent-rgb: 234, 88, 12;
+  --accent-dark: #c2410c;
+}
+
 .text-primary { color: var(--accent) !important; }
 .bg-primary { background-color: var(--accent) !important; }
 .border-primary { border-color: var(--accent) !important; }
-.btn-primary { background-color: var(--accent) !important; border-color: var(--accent) !important; }
-.btn-primary:hover { background-color: var(--accent-dark) !important; border-color: var(--accent-dark) !important; }
+.btn-primary {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%) !important;
+}
 .text-gradient {
-  color: var(--accent);
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .form-glass-card {
-  border: 1px solid #f1f5f9;
+  border: 1px solid #f5f5f4;
 }
 
 .card-glow-effect {
@@ -139,8 +153,8 @@ const submitForm = () => {
   pointer-events: none;
 }
 
-.bg-success-glow {
-  background-color: rgba(40, 167, 69, 0.06) !important;
+.bg-warm-glow {
+  background-color: rgba(234, 88, 12, 0.08) !important;
   bottom: -90px;
   left: -90px;
 }
@@ -162,13 +176,13 @@ const submitForm = () => {
 
 .contact-card-item {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid #f1f5f9 !important;
+  border: 1px solid #f5f5f4 !important;
 }
 
 .contact-card-item:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06) !important;
-  border-color: rgba(var(--accent-rgb), 0.15) !important;
+  border-color: rgba(var(--accent-rgb), 0.2) !important;
 }
 
 .contact-card-item:hover .icon-circle {
@@ -176,8 +190,8 @@ const submitForm = () => {
 }
 
 .custom-input {
-  background-color: #f8f9fa;
-  border: 1px solid #e9ecef;
+  background-color: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 0.75rem;
   transition: all 0.3s ease;
 }
@@ -200,7 +214,7 @@ const submitForm = () => {
 }
 
 .form-floating label {
-  color: #6c757d;
+  color: #78716c;
   padding-left: 1.25rem;
   padding-top: 0.8rem;
 }

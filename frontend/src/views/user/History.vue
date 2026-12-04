@@ -264,7 +264,6 @@ const isOverdue = (hanTraString) => {
   return hanTra < today;
 };
 
-// Computed statistics
 const stats = computed(() => {
   const total = history.value.length;
   const active = history.value.filter(p => p.trangThai === 'DANG_MUON').length;
@@ -273,7 +272,6 @@ const stats = computed(() => {
   return { total, active, waiting, overdue };
 });
 
-// Filtered list computed
 const filteredHistory = computed(() => {
   if (selectedFilter.value === 'ALL') return history.value;
   if (selectedFilter.value === 'CHO_DUYET') return history.value.filter(p => p.trangThai === 'CHO_DUYET');
@@ -307,7 +305,7 @@ const getStatusBadgeClasses = (phieu) => {
   }
 };
 
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23aaaaaa%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
+const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23a8a29e%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E';
 const getImageUrl = (path) => {
   if (!path) return defaultImage;
   if (path.startsWith('http') || path.startsWith('data:')) return path;
@@ -323,10 +321,10 @@ const handleImageError = (e) => {
 const requestExtension = async (id) => {
   const confirmed = await Swal.fire({
     title: 'Xin gia hạn sách?',
-    html: `<div class="text-slate-600 fs-6 mt-2">Yêu cầu gia hạn thêm thời gian mượn đang sách của bạn đang được xét duyệt.</div>`,
+    html: `<div class="text-slate-600 fs-6 mt-2">Yêu cầu gia hạn thêm thời gian mượn sách của bạn đang được xét duyệt.</div>`,
     showCancelButton: true,
-    confirmButtonColor: '#0d9488',
-    cancelButtonColor: '#64748b',
+    confirmButtonColor: '#ea580c',
+    cancelButtonColor: '#78716c',
     cancelButtonText: 'Quay lại',
     confirmButtonText: 'Gửi yêu cầu',
     customClass: {
@@ -344,7 +342,7 @@ const requestExtension = async (id) => {
       await Swal.fire({
         title: 'Đã gửi yêu cầu!',
         html: `
-          <div class="text-start mt-2" style="font-size: 14px; color: #475569; line-height: 1.7;">
+          <div class="text-start mt-2" style="font-size: 14px; color: #57534e; line-height: 1.7;">
             <p class="mb-2">Yêu cầu xin gia hạn sách của bạn đã được chuyển đến hệ thống.</p>
             <p class="mb-0">Vui lòng chờ thủ thư phê duyệt hoặc kiểm tra lại trạng thái trong lịch sử.</p>
           </div>
@@ -399,32 +397,32 @@ onMounted(() => {
 
 .stat-card.active-all {
   background: rgba(255, 255, 255, 1);
-  border-color: #64748b;
-  box-shadow: 0 8px 25px rgba(100, 116, 139, 0.1);
+  border-color: #78716c;
+  box-shadow: 0 8px 25px rgba(120, 113, 108, 0.12);
 }
 
 .stat-card.active-warning {
   background: rgba(255, 255, 255, 1);
   border-color: #f59e0b;
-  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.1);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.12);
 }
 
 .stat-card.active-teal {
   background: rgba(255, 255, 255, 1);
-  border-color: #0d9488;
-  box-shadow: 0 8px 25px rgba(13, 148, 136, 0.1);
+  border-color: #ea580c;
+  box-shadow: 0 8px 25px rgba(234, 88, 12, 0.14);
 }
 
 .stat-card.active-danger {
   background: rgba(255, 255, 255, 1);
-  border-color: #ef4444;
-  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.1);
+  border-color: #dc2626;
+  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.12);
 }
 
 .stat-card.active-success {
   background: rgba(255, 255, 255, 1);
   border-color: #10b981;
-  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.1);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.12);
 }
 
 .icon-box {
@@ -441,7 +439,7 @@ onMounted(() => {
 .stat-label {
   font-size: 10px;
   font-weight: 700;
-  color: #64748b;
+  color: #78716c;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   display: block;
@@ -449,7 +447,7 @@ onMounted(() => {
 
 .stat-value {
   font-weight: 800;
-  color: #1e293b;
+  color: #1c1917;
 }
 
 .filter-btn {
@@ -462,33 +460,36 @@ onMounted(() => {
 }
 
 .btn-teal {
-  background-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
   color: white !important;
-  border-color: #0d9488;
+  border: none;
 }
 
 .btn-teal:hover {
-  background-color: #0f766e;
-  border-color: #0f766e;
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
 }
 
 .btn-outline-teal {
-  color: #0d9488;
-  border-color: #0d9488;
+  color: #ea580c;
+  border-color: #ea580c;
   background-color: transparent;
 }
 
 .btn-outline-teal:hover {
-  background-color: #0d9488;
+  background-color: #ea580c;
   color: white !important;
 }
 
 .text-teal {
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 
 .bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
+  background-color: rgba(234, 88, 12, 0.1) !important;
+}
+
+.border-teal-subtle {
+  border-color: rgba(234, 88, 12, 0.25) !important;
 }
 
 .bg-warning-subtle {
@@ -496,7 +497,7 @@ onMounted(() => {
 }
 
 .bg-danger-subtle {
-  background-color: rgba(239, 68, 68, 0.1) !important;
+  background-color: rgba(220, 38, 38, 0.1) !important;
 }
 
 .bg-success-subtle {
@@ -515,19 +516,19 @@ onMounted(() => {
   height: 56px;
   object-fit: cover;
   flex-shrink: 0;
-  background-color: #f8fafc;
+  background-color: #fafaf9;
 }
 
 .custom-table th {
   padding-top: 16px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid #f5f5f4;
 }
 
 .custom-table td {
   padding-top: 16px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f5f5f4;
 }
 
 @keyframes pulse-custom {
