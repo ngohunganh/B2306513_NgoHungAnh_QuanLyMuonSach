@@ -2,7 +2,7 @@
   <div class="min-vh-100 d-flex flex-column justify-content-center align-items-center bg-light py-4 px-3 position-relative overflow-hidden">
     
     <div class="w-100 mx-auto" style="max-width: 960px;">
-            <!-- Main Auth Card Centered -->
+      <!-- Main Auth Card Centered -->
       <div class="card border-0 shadow-lg rounded-4 overflow-hidden my-2">
         <div class="row g-0">
           
@@ -30,7 +30,7 @@
               <!-- Full Name (Họ lót & Tên) -->
               <div class="row g-2">
                 <div class="col-md-7">
-                  <label class="form-label text-dark fw-semibold small mb-1">Họ lót <span class="text-danger">*</span></label>
+                  <label class="form-label text-dark fw-semibold small mb-1">Họ và tên lót <span class="text-danger">*</span></label>
                   <div class="input-group">
                     <span class="input-group-text bg-light text-secondary border-end-0">
                       <i class="bi bi-person"></i>
@@ -193,7 +193,7 @@ const showTerms = () => {
             <p><strong>3. Bảo quản:</strong> Độc giả có trách nhiệm giữ gìn sách nguyên vẹn. Sách hư hỏng hoặc mất sẽ bị xử lý theo quy định.</p>
           </div>
         `,
-        confirmButtonColor: '#0d9488',
+        confirmButtonColor: '#ea580c',
         confirmButtonText: 'Đã hiểu'
     });
 };
@@ -212,7 +212,7 @@ const handleRegister = async () => {
             icon: 'success',
             title: 'Đăng ký thành công!',
             text: 'Tài khoản độc giả của bạn đã được khởi tạo. Vui lòng đăng nhập!',
-            confirmButtonColor: '#0d9488',
+            confirmButtonColor: '#ea580c',
             confirmButtonText: 'Đăng nhập ngay'
         }).then(() => {
             router.push('/login');
@@ -231,26 +231,25 @@ const handleRegister = async () => {
   cursor: pointer;
 }
 .bg-teal-banner {
-  background-color: #0d9488;
+  background: linear-gradient(145deg, #b91c1c 0%, #dc2626 45%, #ea580c 100%);
   min-height: 380px;
 }
 .btn-teal {
-  background-color: #0d9488;
-  border-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+  border: none;
   color: white;
 }
 .btn-teal:hover {
-  background-color: #0f766e;
-  border-color: #0f766e;
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
   color: white;
 }
 .text-teal {
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 .bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
+  background-color: rgba(234, 88, 12, 0.1) !important;
 }
 .border-teal-subtle {
-  border-color: rgba(13, 148, 136, 0.25) !important;
+  border-color: rgba(234, 88, 12, 0.25) !important;
 }
 </style>

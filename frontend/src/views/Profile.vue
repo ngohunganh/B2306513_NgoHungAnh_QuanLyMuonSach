@@ -40,7 +40,7 @@
             </div>
 
             <div class="mb-4">
-              <span class="badge rounded-pill px-3 py-1.5 fw-semibold" :class="authStore.isAdmin ? 'bg-teal-subtle text-teal' : 'bg-primary-subtle text-primary'">
+              <span class="badge rounded-pill px-3 py-1.5 fw-semibold bg-teal-subtle text-teal">
                 {{ authStore.isAdmin ? 'Quản trị viên' : 'Thành viên Thư Viện' }}
               </span>
             </div>
@@ -268,7 +268,7 @@ const pwdForm = ref({
 });
 
 const getImageUrl = (path) => {
-    if (!path) return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.value.ten || user.value.hoTenNV || 'U') + '&background=764ba2&color=fff&size=150';
+    if (!path) return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.value.ten || user.value.hoTenNV || 'U') + '&background=ea580c&color=fff&size=150';
     if (path.startsWith('http') || path.startsWith('data:')) return path;
     const baseUrl = 'http://localhost:3000';
     return path.startsWith('/') ? `${baseUrl}${path}` : `${baseUrl}/${path}`;
@@ -276,7 +276,7 @@ const getImageUrl = (path) => {
 
 const handleImageError = (e) => {
     e.target.onerror = null;
-    e.target.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.value.ten || user.value.hoTenNV || 'U') + '&background=764ba2&color=fff&size=150';
+    e.target.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.value.ten || user.value.hoTenNV || 'U') + '&background=ea580c&color=fff&size=150';
 };
 
 const formattedNgaySinh = computed({
@@ -438,7 +438,7 @@ onMounted(() => {
 
 .profile-card-header {
   height: 100px;
-  background: linear-gradient(135deg, rgba(13, 148, 136, 0.1), rgba(59, 130, 246, 0.15));
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(249, 115, 22, 0.18));
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
 }
@@ -457,7 +457,7 @@ onMounted(() => {
   border-radius: 50%;
   border: 4px solid #ffffff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  background-color: #f8f9fa;
+  background-color: #fafaf9;
 }
 
 .avatar-upload-btn {
@@ -466,34 +466,34 @@ onMounted(() => {
   right: 5px;
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, #0d9488, #3b82f6);
+  background: linear-gradient(135deg, #dc2626, #ea580c);
   color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
   transition: all 0.2s ease;
   border: 3px solid #ffffff;
 }
 
 .avatar-upload-btn:hover {
   transform: scale(1.1);
-  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.4);
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.4);
 }
 
 .text-teal {
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 
 .bg-teal-subtle {
-  background-color: rgba(13, 148, 136, 0.1) !important;
+  background-color: rgba(234, 88, 12, 0.1) !important;
 }
 
 .reputation-card {
-  background-color: rgba(248, 250, 252, 0.8);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background-color: rgba(250, 250, 249, 0.9);
+  border: 1px solid rgba(231, 229, 228, 0.8);
   border-radius: 16px;
   padding: 12px 16px;
   width: 100%;
@@ -517,19 +517,6 @@ onMounted(() => {
   border: 1px solid rgba(220, 38, 38, 0.2);
 }
 
-.progress-bar-custom {
-  height: 8px;
-  border-radius: 4px;
-  background-color: #e2e8f0;
-  overflow: hidden;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #10b981, #059669);
-  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 .uppercase-label {
   font-size: 10px;
   text-transform: uppercase;
@@ -537,7 +524,7 @@ onMounted(() => {
 }
 
 .profile-tabs {
-  border-bottom: 2px solid #f1f5f9;
+  border-bottom: 2px solid #f5f5f4;
   display: flex;
   gap: 24px;
   margin-bottom: 24px;
@@ -549,18 +536,18 @@ onMounted(() => {
   padding-bottom: 12px;
   font-size: 14px;
   font-weight: 600;
-  color: #94a3b8;
+  color: #a8a29e;
   position: relative;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .profile-tab-btn:hover {
-  color: #475569;
+  color: #57534e;
 }
 
 .profile-tab-btn.active {
-  color: #0d9488;
+  color: #ea580c;
   font-weight: 700;
 }
 
@@ -571,43 +558,43 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: #0d9488;
+  background-color: #ea580c;
   border-radius: 2px;
 }
 
 .profile-form-label {
   font-size: 11px;
   font-weight: 700;
-  color: #475569;
+  color: #57534e;
   margin-bottom: 6px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .profile-input, .profile-select {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 12px;
   padding: 10px 16px;
   font-size: 13px;
-  color: #1e293b;
+  color: #1c1917;
   transition: all 0.2s ease;
 }
 
 .profile-input:focus, .profile-select:focus {
   background-color: #ffffff;
-  border-color: #0d9488;
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+  border-color: #ea580c;
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.15);
   outline: none;
 }
 
 .gender-option-btn {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: #fafaf9;
+  border: 1px solid #e7e5e4;
   border-radius: 12px;
   padding: 10px 16px;
   font-size: 13px;
-  color: #475569;
+  color: #57534e;
   font-weight: 600;
   transition: all 0.2s ease;
   display: inline-flex;
@@ -617,27 +604,27 @@ onMounted(() => {
 }
 
 .gender-option-btn:hover {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #1e293b;
+  background-color: #f5f5f4;
+  border-color: #d6d3d1;
+  color: #1c1917;
 }
 
 .gender-option-btn.active {
-  background-color: rgba(13, 148, 136, 0.1);
-  border-color: #0d9488;
-  color: #0d9488;
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
+  background-color: rgba(234, 88, 12, 0.1);
+  border-color: #ea580c;
+  color: #ea580c;
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.12);
 }
 
 .profile-input[readonly] {
-  background-color: #f1f5f9;
-  color: #94a3b8;
+  background-color: #f5f5f4;
+  color: #a8a29e;
   cursor: not-allowed;
-  border-color: #e2e8f0;
+  border-color: #e7e5e4;
 }
 
 .btn-teal {
-  background-color: #0d9488;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
   border: none;
   color: white;
   border-radius: 12px;
@@ -650,12 +637,12 @@ onMounted(() => {
 
 .btn-teal:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(13, 148, 136, 0.25);
-  background-color: #0f766e;
+  box-shadow: 0 6px 15px rgba(220, 38, 38, 0.28);
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
 }
 
 .btn-orange {
-  background-color: #ea580c;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
   border: none;
   color: white;
   border-radius: 12px;
@@ -668,19 +655,19 @@ onMounted(() => {
 
 .btn-orange:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(234, 88, 12, 0.25);
-  background-color: #c2410c;
+  box-shadow: 0 6px 15px rgba(234, 88, 12, 0.28);
+  background: linear-gradient(135deg, #b91c1c 0%, #c2410c 100%);
 }
 
 .btn-outline-teal {
-  border: 1px solid #0d9488;
-  color: #0d9488;
+  border: 1px solid #ea580c;
+  color: #ea580c;
   background-color: transparent;
   transition: all 0.2s ease;
 }
 
 .btn-outline-teal:hover {
-  background-color: #0d9488;
+  background-color: #ea580c;
   color: white;
 }
 
@@ -693,16 +680,16 @@ onMounted(() => {
 }
 
 .option-item:hover {
-  background-color: rgba(13, 148, 136, 0.04);
+  background-color: rgba(234, 88, 12, 0.05);
 }
 
 .option-item:hover .option-text {
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 
 .option-item:hover .transition-arrow {
   transform: translateX(4px);
-  color: #0d9488 !important;
+  color: #ea580c !important;
 }
 
 .icon-circle {
@@ -714,22 +701,6 @@ onMounted(() => {
   justify-content: center;
   font-size: 14px;
   flex-shrink: 0;
-}
-
-.bg-warning-subtle {
-  background-color: rgba(245, 158, 11, 0.1) !important;
-}
-
-.text-warning {
-  color: #f59e0b !important;
-}
-
-.bg-primary-subtle {
-  background-color: rgba(59, 130, 246, 0.1) !important;
-}
-
-.text-primary {
-  color: #3b82f6 !important;
 }
 
 .transition-arrow {
