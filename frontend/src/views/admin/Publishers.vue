@@ -5,13 +5,13 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div>
         <h4 class="fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-          <i class="bi bi-building text-teal" style="color: #0d9488;"></i>
+          <i class="bi bi-building" style="color: #ea580c;"></i>
           <span>Danh Mục Nhà Xuất Bản</span>
         </h4>
         <p class="text-slate-400 small mb-0">Quản lý các đơn vị đối tác liên kết phát hành sách</p>
       </div>
 
-      <button class="btn btn-teal btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 text-white shadow-xs" @click="openModal()" style="background-color: #0d9488; border-color: #0d9488;">
+      <button class="btn btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 text-white shadow-xs" @click="openModal()" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;">
         <i class="bi bi-plus-lg fs-6"></i>
         <span>Thêm NXB Mới</span>
       </button>
@@ -47,7 +47,7 @@
           <tbody class="divide-y text-slate-700">
             <tr v-if="isLoading">
               <td colspan="4" class="text-center py-5">
-                <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;"></div>
+                <div class="spinner-border mx-auto mb-2" style="width: 2rem; height: 2rem; color: #ea580c;"></div>
                 <div class="text-slate-400 small fw-medium">Đang nạp danh sách nhà xuất bản...</div>
               </td>
             </tr>
@@ -66,7 +66,7 @@
 
               <td class="py-3">
                 <div class="fw-bold text-slate-800 d-flex align-items-center gap-2">
-                  <div class="rounded-2 p-1.5 bg-teal-50 text-teal border border-teal-100 d-inline-flex" style="background-color: #f0fdf4; color: #0d9488; border-color: #dcfce7;">
+                  <div class="rounded-2 p-1.5 border d-inline-flex" style="background-color: #fff7ed; color: #ea580c; border-color: #fed7aa;">
                     <i class="bi bi-building fs-6"></i>
                   </div>
                   <span>{{ nxb.tenNXB }}</span>
@@ -83,10 +83,10 @@
 
               <td class="text-end pe-4 py-3">
                 <div class="d-inline-flex align-items-center gap-1">
-                  <button class="btn btn-sm btn-white text-teal border border-slate-200 shadow-2xs hover-bg-teal-50 px-2.5 py-1.5" @click="openModal(nxb)" title="Sửa thông tin NXB" style="color: #0d9488;">
+                  <button class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-warm-50 px-2.5 py-1.5" @click="openModal(nxb)" title="Sửa thông tin NXB" style="color: #ea580c;">
                     <i class="bi bi-pencil-square"></i>
                   </button>
-                  <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5" @click="deletePublisher(nxb._id)" title="Xóa NXB" style="color: #dc2626;">
+                  <button class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5" @click="deletePublisher(nxb._id)" title="Xóa NXB" style="color: #dc2626;">
                     <i class="bi bi-trash3"></i>
                   </button>
                 </div>
@@ -104,7 +104,7 @@
           
           <div class="modal-header bg-slate-900 text-white border-bottom-0 py-3 px-4">
             <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-building text-teal-400 fs-5" style="color: #2dd4bf;"></i>
+              <i class="bi bi-building fs-5" style="color: #fb923c;"></i>
               <h5 class="modal-title fw-bold text-white fs-6">
                 {{ isEditing ? 'Chỉnh Sửa Nhà Xuất Bản' : 'Thêm Nhà Xuất Bản Mới' }}
               </h5>
@@ -127,7 +127,7 @@
 
           <div class="modal-footer bg-slate-50 border-top-0 py-3 px-4">
             <button type="button" class="btn btn-light border text-slate-600 fw-semibold" data-bs-dismiss="modal">Hủy bỏ</button>
-            <button type="submit" form="nxbForm" class="btn btn-teal fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background-color: #0d9488; border-color: #0d9488;">
+            <button type="submit" form="nxbForm" class="btn fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;">
               <span v-if="isSaving" class="spinner-border spinner-border-sm me-2"></span>
               {{ isEditing ? 'Cập Nhật' : 'Thêm Mới' }}
             </button>
@@ -214,7 +214,7 @@ const savePublisher = async () => {
                 title: 'Thêm Nhà xuất bản',
                 message: `Đã bổ sung NXB "${formData.value.tenNXB}" vào hệ thống.`,
                 type: 'system',
-                icon: 'bi-building text-teal'
+                icon: 'bi-building'
             });
         }
         if (modalInstance) modalInstance.hide();
@@ -233,7 +233,7 @@ const deletePublisher = async (id) => {
         text: 'Lưu ý: Các cuốn sách thuộc NXB này sẽ cần được cập nhật lại.',
         confirmText: 'Xóa NXB',
         cancelText: 'Hủy bỏ',
-        confirmButtonColor: '#ef4444'
+        confirmButtonColor: '#dc2626'
     });
 
     if (confirmed) {
@@ -254,19 +254,19 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-900 { background-color: #0f172a; }
+.bg-slate-50 { background-color: #fafaf9; }
+.bg-slate-900 { background-color: #1c1917; }
 
-.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-200 { border-color: #e7e5e4 !important; }
 
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
+.text-slate-700 { color: #44403c !important; }
+.text-slate-800 { color: #292524 !important; }
 
 .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
 .shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }
 
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-.hover-bg-teal-50:hover { background-color: #f0fdf4 !important; }
+.hover-bg-warm-50:hover { background-color: #fff7ed !important; }
 .hover-bg-red-50:hover { background-color: #fef2f2 !important; }
 </style>

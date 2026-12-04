@@ -5,7 +5,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div>
         <h4 class="fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-          <i class="bi bi-people-fill text-teal" style="color: #0d9488;"></i>
+          <i class="bi bi-people-fill" style="color: #ea580c;"></i>
           <span>Quản Lý Độc Giả Thư Viện</span>
         </h4>
         <p class="text-slate-400 small mb-0">Danh sách tài khoản bạn đọc, điểm uy tín và trạng thái hoạt động</p>
@@ -50,7 +50,7 @@
           <tbody class="divide-y text-slate-700">
             <tr v-if="isLoading">
               <td colspan="6" class="text-center py-5">
-                <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;"></div>
+                <div class="spinner-border mx-auto mb-2" style="width: 2rem; height: 2rem; color: #ea580c;"></div>
                 <div class="text-slate-400 small fw-medium">Đang nạp danh sách độc giả...</div>
               </td>
             </tr>
@@ -65,7 +65,7 @@
             <tr v-else v-for="reader in filteredReaders" :key="reader._id">
               <td class="ps-4 py-3">
                 <div class="d-flex align-items-center gap-2.5">
-                  <div class="rounded-circle bg-slate-100 text-slate-700 fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px;">
+                  <div class="rounded-circle fw-bold d-flex align-items-center justify-content-center flex-shrink-0" style="width: 36px; height: 36px; background-color: #fff7ed; color: #ea580c; border: 1px solid #fed7aa;">
                     {{ (reader.ten || 'A').charAt(0).toUpperCase() }}
                   </div>
                   <div>
@@ -86,7 +86,6 @@
               <td class="text-center py-3">
                 <span 
                   class="badge border px-3 py-1.5 fw-bold font-mono"
-                  :class="reader.diemUyTin >= 50 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'"
                   :style="{ 
                     backgroundColor: reader.diemUyTin >= 50 ? '#ecfdf5' : '#fef2f2',
                     color: reader.diemUyTin >= 50 ? '#047857' : '#b91c1c',
@@ -99,11 +98,10 @@
               <td class="text-center py-3">
                 <span 
                   class="badge border px-3 py-1.5 fw-semibold"
-                  :class="reader.trangThai ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-slate-100 text-slate-600 border-slate-300'"
                   :style="{
-                    backgroundColor: reader.trangThai ? '#f0fdf4' : '#f1f5f9',
-                    color: reader.trangThai ? '#0d9488' : '#475569',
-                    borderColor: reader.trangThai ? '#bbf7d0' : '#cbd5e1'
+                    backgroundColor: reader.trangThai ? '#fff7ed' : '#f5f5f4',
+                    color: reader.trangThai ? '#ea580c' : '#57534e',
+                    borderColor: reader.trangThai ? '#fed7aa' : '#d6d3d1'
                   }">
                   {{ reader.trangThai ? 'Hoạt động' : 'Đã bị khóa' }}
                 </span>
@@ -111,20 +109,20 @@
 
               <td class="text-end pe-4 py-3">
                 <div class="d-inline-flex align-items-center gap-1">
-                  <button class="btn btn-sm btn-white text-teal border border-slate-200 shadow-2xs hover-bg-teal-50 px-2.5 py-1.5" @click="openEditModal(reader)" title="Sửa thông tin độc giả" style="color: #0d9488;">
+                  <button class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-warm-50 px-2.5 py-1.5" @click="openEditModal(reader)" title="Sửa thông tin độc giả" style="color: #ea580c;">
                     <i class="bi bi-pencil-square"></i>
                   </button>
 
                   <button 
                     class="btn btn-sm btn-white border border-slate-200 shadow-2xs px-2.5 py-1.5"
-                    :class="reader.trangThai ? 'text-amber-600 hover-bg-amber-50' : 'text-emerald-600 hover-bg-emerald-50'"
+                    :class="reader.trangThai ? 'hover-bg-amber-50' : 'hover-bg-emerald-50'"
                     :style="{ color: reader.trangThai ? '#d97706' : '#059669' }"
                     @click="toggleStatus(reader)"
                     :title="reader.trangThai ? 'Khóa tài khoản' : 'Mở khóa tài khoản'">
                     <i class="bi" :class="reader.trangThai ? 'bi-lock-fill' : 'bi-unlock-fill'"></i>
                   </button>
 
-                  <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5" @click="deleteReader(reader._id)" title="Xóa độc giả" style="color: #dc2626;">
+                  <button class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5" @click="deleteReader(reader._id)" title="Xóa độc giả" style="color: #dc2626;">
                     <i class="bi bi-trash3"></i>
                   </button>
                 </div>
@@ -142,7 +140,7 @@
           
           <div class="modal-header bg-slate-900 text-white border-bottom-0 py-3 px-4">
             <div class="d-flex align-items-center gap-2">
-              <i class="bi bi-person-vcard text-teal-400 fs-5" style="color: #2dd4bf;"></i>
+              <i class="bi bi-person-vcard fs-5" style="color: #fb923c;"></i>
               <h5 class="modal-title fw-bold text-white fs-6">Sửa Thông Tin Độc Giả</h5>
             </div>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -183,7 +181,7 @@
 
           <div class="modal-footer bg-slate-50 border-top-0 py-3 px-4">
             <button type="button" class="btn btn-light border text-slate-600 fw-semibold" data-bs-dismiss="modal">Hủy bỏ</button>
-            <button type="submit" form="editReaderForm" class="btn btn-teal fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background-color: #0d9488; border-color: #0d9488;">
+            <button type="submit" form="editReaderForm" class="btn fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;">
               <span v-if="isSaving" class="spinner-border spinner-border-sm me-2"></span> Lưu Thay Đổi
             </button>
           </div>
@@ -263,7 +261,7 @@ const updateReader = async () => {
             title: 'Cập nhật độc giả',
             message: `Hồ sơ độc giả ${editForm.value.hoLot} ${editForm.value.ten} đã được chỉnh sửa.`,
             type: 'system',
-            icon: 'bi-person-check-fill text-teal'
+            icon: 'bi-person-check-fill'
         });
 
         if (editModalInstance) editModalInstance.hide();
@@ -284,7 +282,7 @@ const toggleStatus = async (reader) => {
         text: `Bạn sắp ${actionText} tài khoản của độc giả ${reader.hoLot} ${reader.ten}.`,
         confirmText: `Đồng ý ${actionText}`,
         cancelText: 'Hủy bỏ',
-        confirmButtonColor: reader.trangThai ? '#ef4444' : '#0d9488'
+        confirmButtonColor: reader.trangThai ? '#dc2626' : '#ea580c'
     });
 
     if (confirmed) {
@@ -305,7 +303,7 @@ const deleteReader = async (id) => {
         text: 'Hành động này sẽ xóa dữ liệu độc giả khỏi danh sách.',
         confirmText: 'Xóa vĩnh viễn',
         cancelText: 'Hủy bỏ',
-        confirmButtonColor: '#ef4444'
+        confirmButtonColor: '#dc2626'
     });
 
     if (confirmed) {
@@ -326,21 +324,21 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-100 { background-color: #f1f5f9; }
-.bg-slate-900 { background-color: #0f172a; }
+.bg-slate-50 { background-color: #fafaf9; }
+.bg-slate-100 { background-color: #f5f5f4; }
+.bg-slate-900 { background-color: #1c1917; }
 
-.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-200 { border-color: #e7e5e4 !important; }
 
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
+.text-slate-700 { color: #44403c !important; }
+.text-slate-800 { color: #292524 !important; }
 
 .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
 .shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }
 
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-.hover-bg-teal-50:hover { background-color: #f0fdf4 !important; }
+.hover-bg-warm-50:hover { background-color: #fff7ed !important; }
 .hover-bg-red-50:hover { background-color: #fef2f2 !important; }
 .hover-bg-amber-50:hover { background-color: #fffbeb !important; }
 .hover-bg-emerald-50:hover { background-color: #ecfdf5 !important; }

@@ -7,7 +7,7 @@
         <!-- Header -->
         <div class="card-header bg-slate-900 text-white py-3.5 px-4 d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center gap-2.5">
-            <div class="rounded-2 p-1.5 bg-teal text-white" style="background-color: #0d9488;">
+            <div class="rounded-2 p-1.5 text-white" style="background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);">
               <i class="bi bi-gear-fill fs-5"></i>
             </div>
             <div>
@@ -23,7 +23,7 @@
               <div class="p-3 rounded-3 bg-slate-50 border border-slate-200 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <label class="form-label fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-                    <i class="bi bi-calendar-check text-teal animate-bounce" style="color: #0d9488;"></i>
+                    <i class="bi bi-calendar-check animate-bounce" style="color: #ea580c;"></i>
                     <span>Thời Gian Mượn Tối Đa</span>
                   </label>
                 </div>
@@ -34,12 +34,12 @@
               </div>
             </div>
 
-            <!-- Param 3: Max books limit -->
+            <!-- Param 2: Max books limit -->
             <div class="col-md-4">
               <div class="p-3 rounded-3 bg-slate-50 border border-slate-200 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <label class="form-label fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-                    <i class="bi bi-book text-amber-600" style="color: #d97706;"></i>
+                    <i class="bi bi-book" style="color: #d97706;"></i>
                     <span>Giới Hạn Sách Mượn</span>
                   </label>
                 </div>
@@ -50,12 +50,12 @@
               </div>
             </div>
 
-            <!-- Param 2: Fine rate per day -->
+            <!-- Param 3: Fine rate per day -->
             <div class="col-md-4">
               <div class="p-3 rounded-3 bg-slate-50 border border-slate-200 h-100 d-flex flex-column justify-content-between">
                 <div>
                   <label class="form-label fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-                    <i class="bi bi-cash-stack text-emerald-600" style="color: #059669;"></i>
+                    <i class="bi bi-cash-stack" style="color: #dc2626;"></i>
                     <span>Phí Phạt Trễ Hạn</span>
                   </label>
                 </div>
@@ -69,7 +69,7 @@
           </form>
 
           <div v-else class="text-center py-5">
-            <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;" role="status"></div>
+            <div class="spinner-border mx-auto mb-2" style="width: 2rem; height: 2rem; color: #ea580c;" role="status"></div>
             <div class="text-slate-400 small fw-medium">Đang tải tham số cài đặt...</div>
           </div>
         </div>
@@ -78,7 +78,7 @@
           <button class="btn btn-white border border-slate-200 text-slate-700 btn-sm fw-semibold shadow-2xs" @click="fetchSettings">
             <i class="bi bi-arrow-clockwise me-1"></i> Tải lại
           </button>
-          <button class="btn btn-teal btn-sm fw-bold px-3 py-1.5 text-white shadow-xs" @click="saveSettings" :disabled="isSaving" style="background-color: #0d9488; border-color: #0d9488;">
+          <button class="btn btn-sm fw-bold px-3 py-1.5 text-white shadow-xs" @click="saveSettings" :disabled="isSaving" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;">
             <span v-if="isSaving" class="spinner-border spinner-border-sm me-1"></span>
             <i v-else class="bi bi-check2-circle me-1"></i> Lưu Quy Định
           </button>
@@ -135,7 +135,7 @@ const saveSettings = async () => {
             title: 'Cập nhật quy định thư viện',
             message: `Quy định mới: ${settings.value.soNgayMuonToiDa} ngày mượn, phạt ${settings.value.phiPhatTrenNgay.toLocaleString()}đ/ngày, tối đa ${settings.value.soSachMuonToiDa} cuốn.`,
             type: 'system',
-            icon: 'bi-gear-fill text-teal'
+            icon: 'bi-gear-fill'
         });
     } catch (error) {
         console.error("Lỗi lưu cài đặt:", error);
@@ -151,16 +151,16 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-200 { background-color: #e2e8f0; }
-.bg-slate-800 { background-color: #1e293b; }
-.bg-slate-900 { background-color: #0f172a; }
+.bg-slate-50 { background-color: #fafaf9; }
+.bg-slate-200 { background-color: #e7e5e4; }
+.bg-slate-800 { background-color: #292524; }
+.bg-slate-900 { background-color: #1c1917; }
 
-.border-slate-200 { border-color: #e2e8f0 !important; }
-.border-slate-700 { border-color: #334155 !important; }
+.border-slate-200 { border-color: #e7e5e4 !important; }
+.border-slate-700 { border-color: #44403c !important; }
 
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
+.text-slate-700 { color: #44403c !important; }
+.text-slate-800 { color: #292524 !important; }
 
 .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
 .shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }

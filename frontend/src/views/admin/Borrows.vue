@@ -5,7 +5,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
       <div>
         <h4 class="fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-          <i class="bi bi-card-checklist text-teal" style="color: #0d9488;"></i>
+          <i class="bi bi-card-checklist" style="color: #ea580c;"></i>
           <span>Quản Lý Mượn Trả Sách</span>
         </h4>
         <p class="text-slate-400 small mb-0">Theo dõi tiến độ duyệt mượn, gia hạn, thu hồi và tính phí phạt trễ hạn</p>
@@ -35,7 +35,7 @@
             :class="{ 'active-tab': currentTab === 'CHO_DUYET' }"
             @click="changeTab('CHO_DUYET')">
             Chờ duyệt
-            <span v-if="countPending > 0" class="badge rounded-pill bg-red-600 text-white ms-1.5 px-2 py-0.5" style="background-color: #dc2626;">
+            <span v-if="countPending > 0" class="badge rounded-pill text-white ms-1.5 px-2 py-0.5" style="background-color: #dc2626;">
               {{ countPending }}
             </span>
           </button>
@@ -84,7 +84,7 @@
           <tbody class="divide-y text-slate-700">
             <tr v-if="isLoading">
               <td colspan="6" class="text-center py-5">
-                <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;"></div>
+                <div class="spinner-border mx-auto mb-2" style="width: 2rem; height: 2rem; color: #ea580c;"></div>
                 <div class="text-slate-400 small fw-medium">Đang nạp danh sách phiếu mượn...</div>
               </td>
             </tr>
@@ -127,11 +127,10 @@
                 <div v-else-if="phieu.trangThai === 'DA_HUY'" class="text-slate-400 fst-italic small">-</div>
                 <div v-else>
                   <div class="fw-bold font-mono"
-                    :class="isOverdue(phieu.hanTra) && phieu.trangThai === 'DANG_MUON' ? 'text-red-600' : 'text-slate-800'"
-                    :style="{ color: isOverdue(phieu.hanTra) && phieu.trangThai === 'DANG_MUON' ? '#dc2626' : '#1e293b' }">
+                    :style="{ color: isOverdue(phieu.hanTra) && phieu.trangThai === 'DANG_MUON' ? '#dc2626' : '#292524' }">
                     <i class="bi bi-calendar-event me-1 text-slate-400"></i>{{ formatDate(phieu.hanTra) }}
                   </div>
-                  <div v-if="phieu.trangThai === 'DA_TRA'" class="small text-emerald-700 font-mono mt-0.5" style="color: #047857;">
+                  <div v-if="phieu.trangThai === 'DA_TRA'" class="small font-mono mt-0.5" style="color: #047857;">
                     <i class="bi bi-check-all me-1"></i>Đã trả: {{ formatDate(phieu.ngayTraThucTe) }}
                   </div>
                 </div>
@@ -139,7 +138,7 @@
 
               <!-- Status -->
               <td class="text-center py-3">
-                <span class="badge border px-3 py-1.5 fw-bold" :class="getStatusBadgeClass(phieu)" :style="getStatusBadgeStyle(phieu)">
+                <span class="badge border px-3 py-1.5 fw-bold" :style="getStatusBadgeStyle(phieu)">
                   {{ getStatusText(phieu) }}
                 </span>
 
@@ -151,7 +150,7 @@
                   </span>
 
                   <div v-if="phieu.trangThaiGiaHan === 'CHO_DUYET_GIA_HAN'" class="mt-1.5">
-                    <span class="badge bg-amber-100 text-amber-800 border border-amber-300 shadow-2xs" style="background-color: #fef3c7; color: #92400e; border-color: #fcd34d;">
+                    <span class="badge border shadow-2xs" style="background-color: #fef3c7; color: #92400e; border-color: #fcd34d;">
                       <i class="bi bi-bell-fill me-1"></i>Xin gia hạn!
                     </span>
                   </div>
@@ -163,11 +162,11 @@
                 
                 <template v-if="phieu.trangThai === 'CHO_DUYET'">
                   <div class="d-inline-flex gap-1">
-                    <button class="btn btn-sm btn-teal fw-bold text-white shadow-2xs px-3" style="background-color: #0d9488; border-color: #0d9488;"
+                    <button class="btn btn-sm fw-bold text-white shadow-2xs px-3" style="background-color: #ea580c; border-color: #ea580c;"
                       @click="handleAction(phieu._id, 'approve', 'Duyệt mượn sách này?')">
                       <i class="bi bi-check-lg me-1"></i> Duyệt
                     </button>
-                    <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5" style="color: #dc2626;"
+                    <button class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5" style="color: #dc2626;"
                       @click="handleAction(phieu._id, 'reject', 'Từ chối yêu cầu này?')">
                       Từ chối
                     </button>
@@ -176,24 +175,24 @@
 
                 <template v-if="phieu.trangThai === 'DANG_MUON'">
                   <div v-if="phieu.trangThaiGiaHan === 'CHO_DUYET_GIA_HAN'" class="mb-2 d-inline-flex gap-1">
-                    <button class="btn btn-sm btn-emerald-700 text-white fw-bold shadow-2xs px-2.5" style="background-color: #047857;"
+                    <button class="btn btn-sm text-white fw-bold shadow-2xs px-2.5" style="background-color: #047857;"
                       @click="handleAction(phieu._id, 'extend-approve', 'Duyệt cho phép gia hạn sách này?')">
                       <i class="bi bi-check-lg"></i> Duyệt GH
                     </button>
-                    <button class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs px-2.5" style="color: #dc2626;"
+                    <button class="btn btn-sm btn-white border border-slate-200 shadow-2xs px-2.5" style="color: #dc2626;"
                       @click="handleAction(phieu._id, 'extend-reject', 'Từ chối gia hạn sách này?')">
                       Từ chối GH
                     </button>
                   </div>
 
-                  <button class="btn btn-sm btn-teal fw-bold text-white shadow-2xs px-3 ms-1" style="background-color: #0d9488; border-color: #0d9488;"
+                  <button class="btn btn-sm fw-bold text-white shadow-2xs px-3 ms-1" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;"
                     @click="handleAction(phieu._id, 'return', 'Xác nhận độc giả đã trả sách?')">
                     <i class="bi bi-box-arrow-in-down me-1"></i> Nhận Trả Sách
                   </button>
                 </template>
 
                 <template v-if="phieu.trangThai === 'DA_TRA' && phieu.tienPhat > 0 && !phieu.daThanhToanPhat">
-                  <button class="btn btn-sm btn-red fw-bold text-white shadow-2xs px-3" style="background-color: #dc2626; border-color: #dc2626;"
+                  <button class="btn btn-sm fw-bold text-white shadow-2xs px-3" style="background-color: #dc2626; border-color: #dc2626;"
                     @click="handleAction(phieu._id, 'pay-fine', `Xác nhận thu ${formatCurrency(phieu.tienPhat)} tiền phạt?`)">
                     <i class="bi bi-cash-coin me-1"></i> Thu Tiền Phạt
                   </button>
@@ -280,11 +279,6 @@ const getStatusText = (phieu) => {
   }
 };
 
-const getStatusBadgeClass = (phieu) => {
-  if (phieu.trangThai === 'DANG_MUON' && isOverdue(phieu.hanTra)) return '';
-  return '';
-};
-
 const getStatusBadgeStyle = (phieu) => {
   if (phieu.trangThai === 'DANG_MUON' && isOverdue(phieu.hanTra)) {
     return 'background-color: #fef2f2; color: #dc2626; border-color: #fecaca;';
@@ -293,17 +287,17 @@ const getStatusBadgeStyle = (phieu) => {
     case 'CHO_DUYET':
       return 'background-color: #fffbeb; color: #d97706; border-color: #fde68a;';
     case 'DANG_MUON':
-      return 'background-color: #f0fdf4; color: #0d9488; border-color: #bbf7d0;';
+      return 'background-color: #fff7ed; color: #ea580c; border-color: #fed7aa;';
     case 'DA_TRA':
       return 'background-color: #ecfdf5; color: #047857; border-color: #a7f3d0;';
     case 'DA_HUY':
-      return 'background-color: #f1f5f9; color: #64748b; border-color: #cbd5e1;';
+      return 'background-color: #f5f5f4; color: #78716c; border-color: #d6d3d1;';
     default:
-      return 'background-color: #f1f5f9; color: #334155; border-color: #e2e8f0;';
+      return 'background-color: #f5f5f4; color: #44403c; border-color: #e7e5e4;';
   }
 };
 
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23eeeeee%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23aaaaaa%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Cover%3C%2Ftext%3E%3C%2Fsvg%3E';
+const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%2250%22%20height%3D%2270%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2225%22%20y%3D%2238%22%20style%3D%22fill%3A%23a8a29e%3Bfont-weight%3Abold%3Bfont-size%3A10px%3Bfont-family%3AArial%2CHelvetica%2Csans-serif%22%3ENo%20Cover%3C%2Ftext%3E%3C%2Fsvg%3E';
 
 const getImageUrl = (path) => {
   if (!path) return defaultImage;
@@ -332,7 +326,6 @@ const handleAction = async (id, action, confirmMessage) => {
       
       notify.toastSuccess(successMessage, 'Thành công');
       
-      // Log notification
       const actionLabels = {
         approve: 'Duyệt mượn sách',
         return: 'Xác nhận trả sách',
@@ -342,7 +335,7 @@ const handleAction = async (id, action, confirmMessage) => {
         title: actionLabels[action] || 'Xử lý phiếu mượn',
         message: successMessage,
         type: 'borrow',
-        icon: 'bi-check2-circle text-teal'
+        icon: 'bi-check2-circle'
       });
 
       fetchBorrows();
@@ -359,14 +352,14 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-100 { background-color: #f1f5f9; }
-.bg-slate-900 { background-color: #0f172a; }
+.bg-slate-50 { background-color: #fafaf9; }
+.bg-slate-100 { background-color: #f5f5f4; }
+.bg-slate-900 { background-color: #1c1917; }
 
-.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-200 { border-color: #e7e5e4 !important; }
 
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
+.text-slate-700 { color: #44403c !important; }
+.text-slate-800 { color: #292524 !important; }
 
 .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
 .shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }
@@ -374,9 +367,9 @@ onMounted(() => {
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
 .nav-link.active-tab {
-  background-color: #0d9488 !important;
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
   color: #ffffff !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
 }
 
 .hover-bg-red-50:hover { background-color: #fef2f2 !important; }

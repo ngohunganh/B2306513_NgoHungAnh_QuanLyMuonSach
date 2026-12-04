@@ -5,21 +5,21 @@
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
                 <h4 class="fw-bold text-slate-800 mb-1 d-flex align-items-center gap-2">
-                    <i class="bi bi-journal-bookmark-fill text-teal" style="color: #0d9488;"></i>
+                    <i class="bi bi-journal-bookmark-fill" style="color: #ea580c;"></i>
                     <span>Kho Sách Thư Viện</span>
                 </h4>
             </div>
 
             <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-emerald-outline btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3 py-2 border rounded-3 text-emerald-700 bg-white hover-bg-emerald-50"
+                <button type="button" class="btn btn-emerald-outline btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3 py-2 border rounded-3 bg-white hover-bg-emerald-50"
                     @click="exportExcel" :disabled="isExporting" style="color: #047857; border-color: #a7f3d0;">
                     <span v-if="isExporting" class="spinner-border spinner-border-sm"></span>
-                    <i v-else class="bi bi-file-earmark-excel-fill text-emerald-600" style="color: #059669;"></i> 
+                    <i v-else class="bi bi-file-earmark-excel-fill" style="color: #059669;"></i> 
                     <span>Xuất Excel</span>
                 </button>
 
-                <button type="button" class="btn btn-teal btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 text-white shadow-xs"
-                    @click="openModal()" style="background-color: #0d9488; border-color: #0d9488;">
+                <button type="button" class="btn btn-sm fw-bold d-inline-flex align-items-center gap-2 px-3.5 py-2 rounded-3 text-white shadow-xs"
+                    @click="openModal()" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;">
                     <i class="bi bi-plus-lg fs-6"></i>
                     <span>Thêm Sách Mới</span>
                 </button>
@@ -40,7 +40,7 @@
                         </div>
                     </div>
                     <div class="col-12 col-md-3 d-flex gap-2">
-                        <button type="submit" class="btn btn-teal fw-bold w-100 text-white shadow-xs" style="background-color: #0d9488; border-color: #0d9488;">
+                        <button type="submit" class="btn fw-bold w-100 text-white shadow-xs" style="background-color: #ea580c; border-color: #ea580c;">
                             Tìm Kiếm
                         </button>
                         <button type="button" class="btn btn-light border text-slate-600" @click="resetSearch" title="Đặt lại tìm kiếm">
@@ -68,7 +68,7 @@
                     <tbody class="divide-y text-slate-700">
                         <tr v-if="isLoading">
                             <td colspan="6" class="text-center py-5">
-                                <div class="spinner-border text-teal mx-auto mb-2" style="width: 2rem; height: 2rem; color: #0d9488;"></div>
+                                <div class="spinner-border mx-auto mb-2" style="width: 2rem; height: 2rem; color: #ea580c;"></div>
                                 <div class="text-slate-400 small fw-medium">Đang nạp danh sách sách...</div>
                             </td>
                         </tr>
@@ -106,7 +106,7 @@
                                 </span>
                             </td>
 
-                            <td class="py-3 fw-bold text-emerald-700 font-mono" style="color: #047857;">
+                            <td class="py-3 fw-bold font-mono" style="color: #c2410c;">
                                 {{ formatCurrency(book.donGia) }}
                             </td>
 
@@ -114,8 +114,8 @@
                                 <div class="d-inline-flex align-items-center gap-1.5 px-3 py-1 bg-slate-50 border rounded-pill small">
                                     <span class="fw-bold text-slate-800" title="Tổng số sách nhập kho">{{ book.soQuyen }}</span>
                                     <span class="text-slate-400">/</span>
-                                    <span :class="book.soQuyenHienTai > 0 ? 'text-teal-700 fw-bold' : 'text-red-600 fw-bold'" 
-                                          :style="{ color: book.soQuyenHienTai > 0 ? '#0d9488' : '#dc2626' }"
+                                    <span class="fw-bold" 
+                                          :style="{ color: book.soQuyenHienTai > 0 ? '#ea580c' : '#dc2626' }"
                                           title="Số sách hiện đang sẵn có">
                                         {{ book.soQuyenHienTai }}
                                     </span>
@@ -124,12 +124,12 @@
 
                             <td class="text-end pe-4 py-3">
                                 <div class="d-inline-flex align-items-center gap-1">
-                                    <button type="button" class="btn btn-sm btn-white text-teal border border-slate-200 shadow-2xs hover-bg-teal-50 px-2.5 py-1.5"
-                                        @click="openModal(book)" title="Chỉnh sửa sách" style="color: #0d9488;">
+                                    <button type="button" class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-warm-50 px-2.5 py-1.5"
+                                        @click="openModal(book)" title="Chỉnh sửa sách" style="color: #ea580c;">
                                         <i class="bi bi-pencil-square"></i>
                                     </button>
 
-                                    <button type="button" class="btn btn-sm btn-white text-red-600 border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5"
+                                    <button type="button" class="btn btn-sm btn-white border border-slate-200 shadow-2xs hover-bg-red-50 px-2.5 py-1.5"
                                         @click="deleteBook(book._id)" title="Xóa sách" style="color: #dc2626;">
                                         <i class="bi bi-trash3"></i>
                                     </button>
@@ -149,7 +149,7 @@
                 </li>
                 <li class="page-item" v-for="page in totalPages" :key="page" :class="{ active: page === currentPage }">
                     <button type="button" class="page-link" 
-                        :style="{ backgroundColor: page === currentPage ? '#0d9488' : '', borderColor: page === currentPage ? '#0d9488' : '' }"
+                        :style="{ backgroundColor: page === currentPage ? '#ea580c' : '', borderColor: page === currentPage ? '#ea580c' : '', color: page === currentPage ? '#ffffff' : '#44403c' }"
                         @click="changePage(page)">{{ page }}</button>
                 </li>
                 <li class="page-item" :class="{ disabled: currentPage === totalPages }">
@@ -165,7 +165,7 @@
                     
                     <div class="modal-header bg-slate-900 text-white border-bottom-0 py-3 px-4">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-book-fill text-teal-400 fs-5" style="color: #2dd4bf;"></i>
+                            <i class="bi bi-book-fill fs-5" style="color: #fb923c;"></i>
                             <h5 class="modal-title fw-bold text-white fs-6">
                                 {{ isEditing ? 'Chỉnh Sửa Thông Tin Sách' : 'Thêm Sách Mới Vào Kho' }}
                             </h5>
@@ -214,7 +214,7 @@
                                 <input type="file" class="form-control bg-slate-50 border-slate-200" accept="image/*" @change="handleFileUpload">
                                 <div class="mt-2 d-flex align-items-center gap-3" v-if="imagePreview || formData.hinhAnh">
                                     <img :src="imagePreview || getImageUrl(formData.hinhAnh)" class="rounded border shadow-xs" style="height: 75px; width: 55px; object-fit: cover;" @error="handleImageError">
-                                    <span class="text-emerald-700 small fw-semibold" style="color: #047857;"><i class="bi bi-check-circle-fill me-1"></i>Xem trước ảnh bìa</span>
+                                    <span class="small fw-semibold" style="color: #ea580c;"><i class="bi bi-check-circle-fill me-1"></i>Xem trước ảnh bìa</span>
                                 </div>
                             </div>
                         </form>
@@ -222,7 +222,7 @@
 
                     <div class="modal-footer bg-slate-50 border-top-0 py-3 px-4">
                         <button type="button" class="btn btn-light border text-slate-600 fw-semibold" data-bs-dismiss="modal">Hủy bỏ</button>
-                        <button type="submit" form="bookForm" class="btn btn-teal fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background-color: #0d9488; border-color: #0d9488;">
+                        <button type="submit" form="bookForm" class="btn fw-bold px-4 text-white shadow-xs" :disabled="isSaving" style="background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%); border: none;">
                             <span v-if="isSaving" class="spinner-border spinner-border-sm me-2"></span>
                             {{ isEditing ? 'Cập Nhật Sách' : 'Thêm Mới Về Kho' }}
                         </button>
@@ -240,9 +240,6 @@ import { ref, onMounted } from 'vue';
 import api from '../../services/api';
 import notify from '../../utils/notify';
 import { Modal } from 'bootstrap';
-
-
-
 
 const books = ref([]);
 const publishers = ref([]);
@@ -265,7 +262,7 @@ const formData = ref({
 });
 
 const formatCurrency = (val) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(val || 0);
-const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e2e8f0%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-family%3D%22sans-serif%22%20font-size%3D%2210%22%20fill%3D%22%2364748b%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3ENo%20Cover%3C%2Ftext%3E%3C%2Fsvg%3E';
+const defaultImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2250%22%20height%3D%2270%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f5f5f4%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-family%3D%22sans-serif%22%20font-size%3D%2210%22%20fill%3D%22%2378716c%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3ENo%20Cover%3C%2Ftext%3E%3C%2Fsvg%3E';
 
 const getImageUrl = (path) => {
     if (!path) return defaultImage;
@@ -364,18 +361,15 @@ const handleFileUpload = (event) => {
 const saveBook = async () => {
     isSaving.value = true;
     try {
-        // Upload ảnh nếu có file mới
-        // Phải xóa Content-Type mặc định (application/json) bằng cách xóa key để browser tự động thiết lập multipart/form-data
         if (imageFile.value) {
             const formDataUpload = new FormData();
             formDataUpload.append('image', imageFile.value);
             const uploadRes = await api.post('/upload', formDataUpload, {
-                headers: { 'Content-Type': null } // Sẽ bị loại bỏ để browser tự set
+                headers: { 'Content-Type': null }
             });
             formData.value.hinhAnh = uploadRes.data.data.imageUrl;
         }
 
-        // Chuẩn hóa payload: chỉ gửi _id của NXB (không gửi object lồng nhau)
         const payload = { ...formData.value };
         if (payload.maNXB && typeof payload.maNXB === 'object') {
             payload.maNXB = payload.maNXB._id || payload.maNXB;
@@ -405,7 +399,7 @@ const deleteBook = async (id) => {
         text: 'Sách sẽ bị ẩn khỏi hệ thống nhưng vẫn lưu lịch sử mượn trả.',
         confirmText: 'Xóa sách',
         cancelText: 'Hủy bỏ',
-        confirmButtonColor: '#ef4444'
+        confirmButtonColor: '#dc2626'
     });
 
     if (confirmed) {
@@ -450,21 +444,21 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.bg-slate-50 { background-color: #f8fafc; }
-.bg-slate-100 { background-color: #f1f5f9; }
-.bg-slate-900 { background-color: #0f172a; }
+.bg-slate-50 { background-color: #fafaf9; }
+.bg-slate-100 { background-color: #f5f5f4; }
+.bg-slate-900 { background-color: #1c1917; }
 
-.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-200 { border-color: #e7e5e4 !important; }
 
-.text-slate-700 { color: #334155 !important; }
-.text-slate-800 { color: #1e293b !important; }
+.text-slate-700 { color: #44403c !important; }
+.text-slate-800 { color: #292524 !important; }
 
 .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
 .shadow-2xs { box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.03); }
 
 .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-.hover-bg-teal-50:hover { background-color: #f0fdf4 !important; }
+.hover-bg-warm-50:hover { background-color: #fff7ed !important; }
 .hover-bg-red-50:hover { background-color: #fef2f2 !important; }
 .hover-bg-emerald-50:hover { background-color: #ecfdf5 !important; }
 </style>
