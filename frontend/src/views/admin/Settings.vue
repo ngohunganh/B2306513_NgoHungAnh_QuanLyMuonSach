@@ -5,13 +5,16 @@
       <div class="card border-0 shadow-xs rounded-3 bg-white overflow-hidden">
         
         <!-- Header -->
-        <div class="card-header bg-slate-900 text-white py-3.5 px-4 d-flex align-items-center justify-content-between">
-          <div class="d-flex align-items-center gap-2.5">
-            <div class="rounded-2 p-1.5 text-white" style="background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);">
+        <div class="card-header bg-slate-900 text-white py-3 px-4 d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-sm"
+              style="width: 40px; height: 40px; background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);"
+            >
               <i class="bi bi-gear-fill fs-5"></i>
             </div>
             <div>
-              <h5 class="fw-bold text-white mb-0 ms-2 fs-6">Cài Đặt Tham Số Quy Định Thư Viện</h5>
+              <h5 class="fw-bold text-white mb-0 fs-6">Cài Đặt Tham Số Quy Định Thư Viện</h5>
             </div>
           </div>
         </div>

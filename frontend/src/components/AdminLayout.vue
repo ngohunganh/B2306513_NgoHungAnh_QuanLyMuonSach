@@ -102,8 +102,16 @@
       <div class="sidebar-footer p-3 border-top border-stone-800 bg-stone-950">
         <div class="d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center gap-2 overflow-hidden">
-            <div class="rounded-circle text-white fw-bold d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm" style="width: 36px; height: 36px; background: linear-gradient(135deg, #dc2626, #ea580c);">
-              {{ adminInitials }}
+            <div class="rounded-circle text-white fw-bold d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm overflow-hidden" style="width: 36px; height: 36px; background: linear-gradient(135deg, #dc2626, #ea580c);">
+              <img
+                v-if="adminAvatar && !avatarError"
+                :src="adminAvatar"
+                alt="Avatar"
+                class="w-100 h-100"
+                style="object-fit: cover;"
+                @error="avatarError = true"
+              />
+              <span v-else>{{ adminInitials }}</span>
             </div>
             <div v-if="isSidebarOpen" class="text-truncate">
               <div class="fw-bold text-white small leading-tight text-truncate">{{ authStore.user?.hoTenNV || 'Thủ thư' }}</div>
@@ -131,8 +139,24 @@
       <header class="bg-white border-bottom sticky-top z-30 px-3 px-md-4 py-2.5 d-flex align-items-center justify-content-between shadow-xs" style="height: 64px;">
         
         <div class="d-flex align-items-center gap-3">
-          <button class="btn btn-light btn-sm rounded-3 border d-flex align-items-center justify-content-center p-2 text-stone-600" @click="toggleSidebar" title="Thu gọn / Mở rộng Sidebar">
-            <i class="bi bi-list fs-5"></i>
+          <button class="btn btn-light btn-sm rounded-3 border d-flex align-items-center justify-content-center p-2 text-stone-600" 
+          @click="toggleSidebar" 
+          title="Thu gọn / Mở rộng Sidebar">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+              <line x1="8.5" y1="7.5" x2="8.5" y2="16.5" />
+              <polyline v-if="isSidebarOpen" points="15.5 9.5 12.5 12 15.5 14.5" />
+              <polyline v-else points="12.5 9.5 15.5 12 12.5 14.5" />
+            </svg>
           </button>
 
           <div class="d-none d-sm-flex align-items-center gap-2 text-stone-500 small">
@@ -154,7 +178,20 @@
               class="btn btn-white border rounded-pill px-3 py-1.5 d-flex align-items-center gap-2 shadow-xs" 
               type="button" 
               @click="isDropdownOpen = !isDropdownOpen">
-              <i class="bi bi-person-circle fs-5" style="color: #ea580c;"></i>
+              <div
+                v-if="adminAvatar && !avatarError"
+                class="rounded-circle overflow-hidden flex-shrink-0 border"
+                style="width: 24px; height: 24px;"
+              >
+                <img
+                  :src="adminAvatar"
+                  alt="Avatar"
+                  class="w-100 h-100"
+                  style="object-fit: cover;"
+                  @error="avatarError = true"
+                />
+              </div>
+              <i v-else class="bi bi-person-circle fs-5" style="color: #ea580c;"></i>
               <span class="small fw-bold text-stone-700 d-none d-sm-inline">{{ authStore.user?.hoTenNV || 'Quản trị viên' }}</span>
               <i class="bi bi-chevron-down text-stone-400 fs-7"></i>
             </button>
@@ -202,7 +239,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAuthStore } from '../store/auth.store';
 import notify from '../utils/notify';
@@ -213,6 +250,7 @@ const authStore = useAuthStore();
 
 const isSidebarOpen = ref(true);
 const isDropdownOpen = ref(false);
+const avatarError = ref(false);
 
 const toggleSidebar = () => {
   isSidebarOpen.value = !isSidebarOpen.value;
@@ -222,6 +260,18 @@ const adminInitials = computed(() => {
   const name = authStore.user?.hoTenNV || 'A';
   const words = name.trim().split(' ');
   return words[words.length - 1].charAt(0).toUpperCase();
+});
+
+const adminAvatar = computed(() => {
+  const path = authStore.user?.hinhAnh;
+  if (!path) return '';
+  if (path.startsWith('http') || path.startsWith('data:')) return path;
+  const baseUrl = 'http://localhost:3000';
+  return path.startsWith('/') ? `${baseUrl}${path}` : `${baseUrl}/${path}`;
+});
+
+watch(() => authStore.user?.hinhAnh, () => {
+  avatarError.value = false;
 });
 
 const currentRouteName = computed(() => {
@@ -398,5 +448,25 @@ const handleLogout = async () => {
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #44403c;
   border-radius: 4px;
+}
+
+.sidebar-toggle-btn {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a !important;
+}
+
+.sidebar-dark-toggle {
+  color: #a8a29e;
+  background-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-dark-toggle:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
 }
 </style>
